@@ -54,7 +54,8 @@ class EODClearanceRule(BaseAMLRule):
         by_day: dict = {}
         for t in txns:
             d = t.ts.date().isoformat()
-            by_day.setdefault(d, Decimal("0")).__iadd__(t.amount * (1 if t.direction == "INBOUND" else -1))
+            delta = t.amount if t.direction == "INBOUND" else -t.amount
+            by_day[d] = by_day.get(d, Decimal("0")) + delta
         if not by_day:
             return RuleResult(rule_name=self.name, score=0, triggered=False, marker="empty")
         inflow = sum((v for v in by_day.values() if v > 0), Decimal("0"))
