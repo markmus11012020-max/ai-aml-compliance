@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Guard-AML — презентация</title>
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#0f172a; --card:#111a32; --muted:#94a3b8; --text:#e2e8f0;
+    --brand:#22d3ee; --brand2:#7c3aed; --ok:#10b981; --warn:#f59e0b; --bad:#ef4444; --line:#1f2a44;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:radial-gradient(1200px 600px at 20% -10%,#1e293b 0%,transparent 60%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+  header{padding:64px 24px 32px;text-align:center;border-bottom:1px solid var(--line)}
+  header .badge{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  header h1{font-size:48px;margin:14px 0 8px;background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p.sub{color:var(--muted);max-width:760px;margin:0 auto;font-size:18px}
+  .cta{margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line)}
+  .btn-primary{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#0b1020;border-color:transparent}
+  .btn-ghost{color:var(--text);background:transparent}
+  main{max-width:1120px;margin:0 auto;padding:32px 24px 80px}
+  section{margin:48px 0}
+  section h2{font-size:28px;margin:0 0 16px;border-left:4px solid var(--brand);padding-left:12px}
+  section p.lead{color:var(--muted);font-size:17px}
+  .grid{display:grid;gap:16px}
+  .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:880px){.grid.cols-2,.grid.cols-3,.grid.cols-4{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+  .pill.ok{background:rgba(16,185,129,.15);color:var(--ok);border:1px solid rgba(16,185,129,.35)}
+  .pill.warn{background:rgba(245,158,11,.15);color:var(--warn);border:1px solid rgba(245,158,11,.35)}
+  .pill.bad{background:rgba(239,68,68,.15);color:var(--bad);border:1px solid rgba(239,68,68,.35)}
+  .pill.brand{background:rgba(34,211,238,.12);color:var(--brand);border:1px solid rgba(34,211,238,.35)}
+  .pill.brand2{background:rgba(124,58,237,.15);color:#c4b5fd;border:1px solid rgba(124,58,237,.35)}
+  pre.code{background:#0a1226;color:#e2e8f0;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:13px;line-height:1.55}
+  pre.code .k{color:#22d3ee} pre.code .s{color:#86efac} pre.code .c{color:#64748b;font-style:italic}
+  .arch{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+  @media(max-width:880px){.arch{grid-template-columns:1fr}}
+  .layer{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .layer b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+  .layer span{font-size:13px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+  th{background:#0d1530;color:var(--muted);font-weight:600;text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+  tr:last-child td{border-bottom:none}
+  code.inline{background:#0d1530;padding:2px 6px;border-radius:6px;font-size:13px;color:#fde68a;border:1px solid var(--line)}
+  .flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .flow .step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+  .flow .arrow{color:var(--muted)}
+  .metric{display:flex;align-items:baseline;gap:8px}
+  .metric .v{font-size:28px;font-weight:700;color:#fde68a}
+  .metric .l{color:var(--muted);font-size:13px}
+  footer{padding:32px 24px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  details+details{margin-top:10px}
+  details summary{cursor:pointer;font-weight:600}
+  details[open] summary{margin-bottom:10px}
+  .try{background:linear-gradient(135deg,#0d1530,#111a32);border:1px solid var(--line);border-radius:14px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">Guard-AML • Clean Architecture • DDD</span>
+  <h1>Автоматический AML-скоринг для compliance</h1>
+  <p class="sub">Микросервис, который за миллисекунды выявляет транзитные операции, налоговое «голодание» и обнуление остатков — в полном соответствии с 115-ФЗ. Детерминированные правила + LLM-аналитик.</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="#start">Быстрый старт</a>
+    <a class="btn btn-ghost" href="#api">API</a>
+    <a class="btn btn-ghost" href="#arch">Архитектура</a>
+    <a class="btn btn-ghost" href="#demo">Демо</a>
+  </div>
+</header>
+
+<main>
+
+<section id="problem">
+  <h2>Проблема</h2>
+  <p class="lead">Ручной AML-анализ — это часы на одну компанию. Регулятор требует реакции в срок, а данных всё больше. Нужно автоматизировать первичный скоринг, чтобы аналитик видел только реальные аномалии.</p>
+  <div class="grid cols-3">
+    <div class="card"><h3>⏱ Скорость</h3><p>Скоринг 1 компании: минуты → доли секунды.</p></div>
+    <div class="card"><h3>📜 115-ФЗ</h3><p>Пороги (90% / 48ч, 0.9%, EOD 5%) встроены в правила.</p></div>
+    <div class="card"><h3>🧩 Explainable</h3><p>Каждое срабатывание = конкретный маркер, не «чёрный ящик».</p></div>
+  </div>
+</section>
+
+<section id="metrics">
+  <h2>Цифры</h2>
+  <div class="grid cols-4">
+    <div class="card"><div class="metric"><span class="v">3</span><span class="l">правила</span></div><p>Velocity / Tax / EOD</p></div>
+    <div class="card"><div class="metric"><span class="v">4</span><span class="l">уровня риска</span></div><p>LOW → CRITICAL</p></div>
+    <div class="card"><div class="metric"><span class="v">+25</span><span class="l">бонус новой компании</span></div><p>если < 3 мес. с регистрации</p></div>
+    <div class="card"><div class="metric"><span class="v">100%</span><span class="l">тестируемость</span></div><p>DI через конструктор</p></div>
+  </div>
+</section>
+
+<section id="arch">
+  <h2>Архитектура</h2>
+  <p class="lead">Чистая архитектура: домен не знает про FastAPI и DaData, инфраструктура не знает про правила. Всё через DI.</p>
+  <div class="arch">
+    <div class="layer"><b>api</b><span>FastAPI / HTTP</span></div>
+    <div class="layer"><b>application</b><span>AMLOrchestratorService</span></div>
+    <div class="layer"><b>domain</b><span>Entities + Rules</span></div>
+    <div class="layer"><b>infrastructure</b><span>DaData · GigaChat/YandexGPT</span></div>
+  </div>
+
+  <div class="grid cols-3" style="margin-top:24px">
+    <div class="card">
+      <h3>domain / <span class="pill brand">core</span></h3>
+      <p>Pydantic v2-модели <code class="inline">Transaction</code>, <code class="inline">Company</code>, <code class="inline">EvaluationResult</code>. Чистая математика на <code class="inline">Decimal</code>.</p>
+    </div>
+    <div class="card">
+      <h3>application / <span class="pill brand2">brain</span></h3>
+      <p><code class="inline">AMLOrchestratorService</code> принимает клиентов через конструктор → легко мокать в pytest.</p>
+    </div>
+    <div class="card">
+      <h3>infrastructure / <span class="pill warn">bridges</span></h3>
+      <p><code class="inline">DaDataClient</code> (КЯР/ЕГРЮЛ) и <code class="inline">AIAnalystClient</code> (LLM). Try/except, fallback-стабы.</p>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <h2>Правила 115-ФЗ</h2>
+  <table>
+    <thead><tr><th>Правило</th><th>Что ловит</th><th>Порог</th><th>Score</th></tr></thead>
+    <tbody>
+      <tr><td><b>VelocityTransit</b></td><td>Транзит: вывод > X% за 48 ч</td><td><code class="inline">≥ 90%</code></td><td>60</td></tr>
+      <tr><td><b>TaxStarvation</b></td><td>Налог/оборот < порога</td><td><code class="inline">< 0.9%</code></td><td>40</td></tr>
+      <tr><td><b>EODClearance</b></td><td>Обнуление остатка к концу дня</td><td><code class="inline">≥ 5%</code></td><td>50</td></tr>
+      <tr><td><b>NewCompanyBoost</b></td><td>Компания < 3 мес.</td><td><code class="inline">+25</code></td><td>25</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--muted);font-size:13px;margin-top:10px">Уровни риска: ≥70 <span class="pill bad">CRITICAL</span> · ≥40 <span class="pill warn">HIGH</span> (вызов LLM) · >0 <span class="pill brand">MEDIUM</span> · иначе <span class="pill ok">LOW</span>.</p>
+</section>
+
+<section id="resiliency">
+  <h2>Отказоустойчивость</h2>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>🛡 DaData упал?</h3>
+      <p>Подставляется stub-Company со статусом <code class="inline">INACTIVE</code>. Правила продолжают работать, total_score корректен.</p>
+    </div>
+    <div class="card">
+      <h3>🤖 LLM не отвечает?</h3>
+      <p><code class="inline">verdict=None</code>, лог-инцидент, чистый математический скоринг уходит клиенту. 500 не возникает.</p>
+    </div>
+  </div>
+</section>
+
+<section id="api">
+  <h2>API</h2>
+  <p class="lead">Один endpoint, тело запроса — Pydantic v2.</p>
+  <pre class="code"><span class="c"># POST /api/v1/compliance/verify</span>
+{
+  <span class="k">"inn"</span>: <span class="s">"7707083893"</span>,
+  <span class="k">"transactions"</span>: [
+    { <span class="k">"txn_id"</span>: <span class="s">"t1"</span>, <span class="k">"amount"</span>: <span class="s">"100000.00"</span>,
+      <span class="k">"direction"</span>: <span class="s">"INBOUND"</span>,  <span class="k">"ts"</span>: <span class="s">"2026-08-07T10:00:00Z"</span> },
+    { <span class="k">"txn_id"</span>: <span class="s">"t2"</span>, <span class="k">"amount"</span>: <span class="s">"95000.00"</span>,
+      <span class="k">"direction"</span>: <span class="s">"OUTBOUND"</span>, <span class="k">"ts"</span>: <span class="s">"2026-08-08T11:00:00Z"</span> }
+  ]
+}</pre>
+
+  <pre class="code" style="margin-top:10px"><span class="c"># 200 OK</span>
+{
+  <span class="k">"inn"</span>: <span class="s">"7707083893"</span>,
+  <span class="k">"total_score"</span>: 100,
+  <span class="k">"risk_level"</span>: <span class="s">"CRITICAL"</span>,
+  <span class="k">"rules"</span>: [
+    { <span class="k">"rule_name"</span>: <span class="s">"VELOCITY_TRANSIT_90_IN_48H"</span>, <span class="k">"score"</span>: 60, <span class="k">"triggered"</span>: true,
+      <span class="k">"marker"</span>: <span class="s">"out/in=95.00%"</span> },
+    { <span class="k">"rule_name"</span>: <span class="s">"TAX_STARVATION_0.9_PCT"</span>,     <span class="k">"score"</span>: 40, <span class="k">"triggered"</span>: true,
+      <span class="k">"marker"</span>: <span class="s">"tax/turnover=0.0000"</span> },
+    { <span class="k">"rule_name"</span>: <span class="s">"EOD_CLEARANCE"</span>,                <span class="k">"score"</span>: 50, <span class="k">"triggered"</span>: true,
+      <span class="k">"marker"</span>: <span class="s">"max_eod_net/inflow=100.00%"</span> }
+  ],
+  <span class="k">"ai_verdict"</span>: { <span class="k">"suspicious"</span>: true, <span class="k">"confidence"</span>: 0.5, ... },
+  <span class="k">"company"</span>: { <span class="k">"inn"</span>: <span class="s">"7707083893"</span>, <span class="k">"status"</span>: <span class="s">"ACTIVE"</span>, ... }
+}</pre>
+
+  <div class="grid cols-3" style="margin-top:16px">
+    <div class="card"><h3>GET /health</h3><p>Liveness-проба для k8s.</p></div>
+    <div class="card"><h3>GET /docs</h3><p>Swagger UI — ручное тестирование.</p></div>
+    <div class="card"><h3>GET /redoc</h3><p>ReDoc — документация для интеграторов.</p></div>
+  </div>
+</section>
+
+<section id="start">
+  <h2>Быстрый старт</h2>
+  <pre class="code">cd c:\Users\Профи\Documents\aml-risk
+pip install -r requirements.txt
+copy .env.example .env           <span class="c"># опционально: задать DADATA_TOKEN / GIGACHAT_TOKEN</span>
+uvicorn guard_aml.main:app --reload --host 127.0.0.1 --port 8000
+<span class="c"># Swagger → http://127.0.0.1:8000/docs</span></pre>
+</section>
+
+<section id="demo">
+  <h2>Демо</h2>
+  <p class="lead">Сервер уже запущен. Живой вызов:</p>
+  <div class="try">
+    <div class="flow">
+      <div class="step">POST /api/v1/compliance/verify</div>
+      <div class="arrow">→</div>
+      <div class="step">3 правила</div>
+      <div class="arrow">→</div>
+      <div class="step">total_score = 100</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="pill bad">CRITICAL</span></div>
+    </div>
+  </div>
+
+  <details style="margin-top:16px">
+    <summary>Что внутри EvaluationResult?</summary>
+    <p style="color:var(--muted)">Каждый <code class="inline">RuleResult</code> несёт <code class="inline">score</code>, <code class="inline">triggered</code> и человекочитаемый <code class="inline">marker</code> — поэтому отчёт можно показывать аудитору без дополнительной интерпретации.</p>
+  </details>
+  <details>
+    <summary>Как подключить реальный DaData / LLM?</summary>
+    <p style="color:var(--muted)">Положите токены в <code class="inline">.env</code>: <code class="inline">DADATA_TOKEN=...</code>, <code class="inline">GIGACHAT_TOKEN=...</code>, <code class="inline">AI_PROVIDER=gigachat</code>. После перезапуска сервис автоматически начнёт обращаться к реальным API.</p>
+  </details>
+  <details>
+    <summary>Где тесты?</summary>
+    <p style="color:var(--muted)">DI через конструктор → мокайте <code class="inline">DaDataClient</code> и <code class="inline">AIAnalystClient</code> в pytest и тестируйте <code class="inline">AMLOrchestratorService</code> без сети.</p>
+  </details>
+</section>
+
+<section id="stack">
+  <h2>Стек</h2>
+  <div class="grid cols-4">
+    <div class="card"><h3>🐍 Python 3.12</h3><p>strict typing везде</p></div>
+    <div class="card"><h3>⚡ FastAPI</h3><p>Pydantic v2, async-ready</p></div>
+    <div class="card"><h3>💱 Decimal</h3><p>без потери точности</p></div>
+    <div class="card"><h3>🔌 httpx</h3><p>timeout + retry-готов</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Guard-AML · 2026 · <a style="color:var(--brand)" href="https://github.com/markmus11012020-max/ai-aml-compliance">github.com/markmus11012020-max/ai-aml-compliance</a>
+</footer>
+
+</body>
+</html>
